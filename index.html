@@ -119,6 +119,21 @@
   .order .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
   .btn-bolt{background:#34d186;color:#06301c}
   .btn-bistro{background:#e30613;color:#fff}
+  details.recipe{border:1px solid var(--line);border-radius:16px;margin-bottom:14px;background:#fff;overflow:hidden}
+  details.recipe summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.recipe summary::-webkit-details-marker{display:none}
+  details.recipe summary h4{font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#7a6870;margin-bottom:4px}
+  details.recipe summary b{font-family:"DM Serif Display",serif;font-weight:400;font-size:20px}
+  details.recipe summary .chev{color:var(--red);font-size:20px;transition:transform .2s}
+  details.recipe[open] summary .chev{transform:rotate(180deg)}
+  .rbody{padding:0 20px 20px}
+  .rmeta{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .rbody h5{font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#7a6870;margin:14px 0 8px}
+  .rbody ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .rbody ul li{background:var(--cream);border-radius:999px;padding:7px 13px;font-size:13px}
+  .rbody ol{padding-left:0;list-style:none;counter-reset:st}
+  .rbody ol li{counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:14.5px;line-height:1.45}
+  .rbody ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:var(--red);font-weight:700;font-size:12px;display:grid;place-items:center}
   .end{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:all .3s;pointer-events:none;z-index:9}
   .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -202,6 +217,14 @@
           <a class="btn btn-sm btn-bistro order-link" href="https://www.bistro.sk/" target="_blank" rel="noopener">Bistro.sk</a>
         </div>
       </div>
+      <details class="recipe" id="recipeBox">
+        <summary><div><h4>Uvariť doma 🍳</h4><b id="rcTitle">Recept</b></div><span class="chev">⌄</span></summary>
+        <div class="rbody">
+          <p class="rmeta" id="rcMeta"></p>
+          <h5>Suroviny</h5><ul id="rcIng"></ul>
+          <h5>Postup</h5><ol id="rcSteps"></ol>
+        </div>
+      </details>
       <div class="tell">
         <h4>Teraz to pošli ďalej 💗</h4>
         <div class="row">
@@ -264,6 +287,37 @@ const MEALS = {
   }
 };
 
+// jednoduché recepty: [názov, čas, porcie, [suroviny], [postup]]
+const RECIPES = {
+  italy:{
+    salty:["Rýchla pizza na tortille","15 min","2 porcie",["2 tortily","4 PL paradajkového pretlaku","1 mozzarella","4 plátky šunky alebo salámy","oregano, soľ"],["Rozohrej rúru na 220 °C.","Tortily polož na plech s papierom a natri ich pretlakom, osoľ a posyp oreganom.","Pridaj natrhanú mozzarellu a šunku.","Peč 8–10 minút, kým sa syr neroztopí a okraje nie sú chrumkavé."]],
+    cheesy:["Cacio e pepe","15 min","2 porcie",["200 g špagiet","60 g pecorina alebo parmezánu","čerstvo mleté čierne korenie","soľ"],["Uvar špagety v osolenej vode o minútu kratšie, než píše obal. Odlož si hrnček vody z cestovín.","Na suchej panvici krátko opraž poriadnu dávku korenia.","Pridaj špagety a trochu vody z cestovín, odstav z ohňa.","Postupne primiešaj nastrúhaný syr a vodu, kým nevznikne krémová omáčka. Hneď podávaj."]],
+    fresh:["Citrónové cestoviny a caprese","20 min","2 porcie",["200 g cestovín","1 citrón","2 strúčiky cesnaku","olivový olej","2 paradajky","1 mozzarella","bazalka, soľ"],["Uvar cestoviny v osolenej vode.","Na oleji krátko opraž nasekaný cesnak, pridaj kôru a šťavu z polovice citróna.","Scedené cestoviny premiešaj s cesnakovým olejom, osoľ.","Paradajky a mozzarellu nakrájaj na plátky, striedaj ich na tanieri, pokvapkaj olejom a pridaj bazalku."]],
+    sweet:["Tiramisu v pohári","15 min + 1 h v chlade","2–3 poháre",["150 g piškót","250 g mascarpone","2 PL cukru","1 šálka silnej kávy (vychladnutej)","kakao na posypanie"],["Mascarpone vymiešaj s cukrom dohladka.","Piškóty krátko namáčaj v káve.","Do pohárov vrstvi piškóty a krém, končí sa krémom.","Daj aspoň na hodinu do chladničky a pred podávaním posyp kakaom."]],
+    warm:["Cestoviny bolognese","30 min","3 porcie",["300 g mletého mäsa","1 cibuľa","2 strúčiky cesnaku","400 g paradajok z plechovky","250 g cestovín","strúhaný syr","soľ, korenie, oregano"],["Na oleji orestuj nadrobno nakrájanú cibuľu a cesnak.","Pridaj mäso a opekaj, kým nezhnedne.","Prilej paradajky, ochuť soľou, korením, oreganom a nechaj 15 minút podusiť.","Medzitým uvar cestoviny a podávaj s omáčkou a syrom."]]
+  },
+  japan:{
+    salty:["Kuracie katsu s ryžou","30 min","2 porcie",["2 kuracie prsia","3 PL hladkej múky","1 vajce","strúhanka (ideálne panko)","olej na vyprážanie","150 g ryže","soľ"],["Uvar ryžu podľa návodu na obale.","Kuracie prsia rozrež na tenšie plátky, naklepkaj a osoľ.","Obaľ v múke, rozšľahanom vajci a strúhanke.","Vyprážaj na oleji z oboch strán do zlata, asi 3–4 minúty z každej. Nakrájaj na prúžky a podávaj s ryžou."]],
+    cheesy:["Syrový ramen z instantných rezancov","10 min","1 porcia",["1 balíček instantných ramen rezancov","1 plátok syra (cheddar alebo tavený)","1 vajce","jarná cibuľka"],["Uvar rezance podľa návodu, ale s trochou menej vody.","Do hrnca vmiešaj korenie z balíčka.","Rozbi do toho vajce a nechaj 1–2 minúty dôjsť.","Navrch polož plátok syra, nechaj ho roztopiť a posyp jarnou cibuľkou."]],
+    fresh:["Sushi bowl","25 min","2 porcie",["200 g ryže (sushi alebo obyčajnej)","2 PL ryžového octu","1 PL cukru","150 g lososa alebo krabích tyčiniek","1 uhorka","1 avokádo","sójová omáčka, sezam"],["Uvar ryžu a ešte teplú premiešaj s octom a cukrom.","Uhorku a avokádo nakrájaj na kocky alebo plátky.","Lososa nakrájaj na kocky (alebo krátko opeč na panvici).","Do misky daj ryžu, navrch rozlož všetko ostatné, polej sójovou omáčkou a posyp sezamom."]],
+    sweet:["Nadýchané japonské palacinky","20 min","2 porcie",["2 vajcia","4 PL mlieka","6 PL hladkej múky","2 PL cukru","½ ČL prášku do pečiva","maslo na panvicu"],["Oddeľ žĺtky od bielkov.","Žĺtky vymiešaj s mliekom, múkou a práškom do pečiva.","Bielky vyšľahaj s cukrom na tuhý sneh a opatrne vmiešaj do cesta.","Na málo masla a miernom ohni peč vysoké palacinky pod pokrievkou asi 3 minúty z každej strany."]],
+    warm:["Rýchly domáci ramen","20 min","2 porcie",["1 l vody + 1 kocka kuracieho vývaru","2 PL sójovej omáčky","2 porcie rezancov","1 kuracie prso alebo zvyšok mäsa","2 vajcia","jarná cibuľka"],["Vajcia uvar 7 minút, schlaď a ošúp.","Vo vode rozpusti kocku vývaru a pridaj sójovú omáčku.","Pridaj nakrájané kuracie mäso a varí 8 minút, potom pridaj rezance.","Rozdeľ do misiek, pridaj prekrojené vajce a jarnú cibuľku."]]
+  },
+  usa:{
+    salty:["Smash burger s hranolkami","30 min","2 porcie",["300 g mletého hovädzieho","2 burgerové žemle","2 plátky cheddaru","1 cibuľa","kečup, horčica","mrazené hranolky","soľ, korenie"],["Hranolky upeč v rúre podľa návodu.","Mäso rozdeľ na 2 guľky, polož na rozpálenú panvicu a pevne ich stlač na tenké placky. Osoľ a okoreň.","Po 2 minútach otoč, polož syr a nechaj ešte minútu.","Žemle opeč, natri kečupom a horčicou, pridaj mäso a cibuľu."]],
+    cheesy:["Mac & cheese v jednom hrnci","20 min","2 porcie",["250 g kolienok","300 ml mlieka","1 PL masla","150 g strúhaného syra (cheddar alebo eidam)","soľ, korenie"],["Kolienka uvar v osolenej vode a sceď.","V tom istom hrnci roztop maslo a prilej mlieko.","Keď je mlieko teplé, vmiešaj syr, kým sa nerozpustí.","Vráť kolienka, premiešaj, okoreň a podávaj."]],
+    fresh:["Kurací wrap so šalátom","20 min","2 porcie",["2 tortily","1 kuracie prso","hrsť šalátu","1 paradajka","½ uhorky","3 PL bieleho jogurtu","cesnak, soľ, korenie"],["Kuracie prso nakrájaj na prúžky, okoreň a opeč na panvici dozlata.","Jogurt zmiešaj s prelisovaným cesnakom a soľou.","Tortily natri jogurtom, pridaj šalát, zeleninu a mäso.","Zaroluj, prekroj na polovicu a hotovo."]],
+    sweet:["Americké palacinky","20 min","2 porcie (asi 8 ks)",["1 hrnček hladkej múky","1 vajce","1 hrnček mlieka","1 PL cukru","1 ČL prášku do pečiva","štipka soli","javorový sirup alebo med"],["Zmiešaj múku, cukor, prášok do pečiva a soľ.","Pridaj vajce a mlieko a vymiešaj husté cesto.","Na suchej alebo jemne vymastenej panvici peč malé palacinky, otoč, keď sa na povrchu robia bublinky.","Ukladaj na seba a polej sirupom."]],
+    warm:["BBQ kuracie krídelká z rúry","50 min","2 porcie",["1 kg kuracích krídeliek","4 PL BBQ omáčky","1 ČL mletej papriky","1 ČL cesnakového prášku","soľ, olej"],["Rozohrej rúru na 200 °C.","Krídelká premiešaj s olejom, soľou, paprikou a cesnakom.","Peč na plechu 35 minút, v polovici otoč.","Potri BBQ omáčkou a peč ešte 10 minút."]]
+  },
+  mexico:{
+    salty:["Nachos z rúry","15 min","2 porcie",["1 balík nachos chipsov","150 g strúhaného syra","½ plechovky červenej fazule","salsa","kyslá smotana"],["Rozohrej rúru na 200 °C.","Chipsy rozlož na plech, pridaj scedenú fazuľu a syr.","Peč 5–7 minút, kým sa syr neroztopí.","Podávaj so salsou a kyslou smotanou na namáčanie."]],
+    cheesy:["Kuracia quesadilla","15 min","2 porcie",["4 tortily","150 g strúhaného syra","1 kuracie prso alebo šunka","½ plechovky kukurice","1 paprika"],["Kuracie mäso nakrájaj a opeč na panvici, alebo použi šunku.","Na tortilu nasyp syr, mäso, kukuricu a papriku, prikry druhou tortilou.","Opeč na suchej panvici z oboch strán, kým sa syr neroztopí.","Nakrájaj na trojuholníky."]],
+    fresh:["Rybacie tacos","25 min","2 porcie",["4 malé tortily","300 g bieleho rybieho filé (treska)","1 limetka","¼ hlávky kapusty","1 avokádo","3 PL jogurtu","soľ, paprika"],["Rybu osoľ, posyp paprikou a opeč na panvici 3 minúty z každej strany.","Kapustu nakrájaj na tenké prúžky a pokvapkaj limetkou.","Jogurt zmiešaj s trochou limetkovej šťavy a soli.","Tortily zohrej, naplň kapustou, rybou, avokádom a polej jogurtom."]],
+    sweet:["Churros z lístkového cesta","20 min","2 porcie",["1 balík lístkového cesta","2 PL roztopeného masla","3 PL cukru","1 ČL škorice","čokoláda na namáčanie"],["Rozohrej rúru na 200 °C.","Cesto nakrájaj na prúžky, skrúť ich a polož na plech.","Peč 12–15 minút dozlata.","Ešte teplé potri maslom, obaľ v cukre so škoricou a podávaj s roztopenou čokoládou."]],
+    warm:["Domáce burrito","30 min","2 porcie",["2 veľké tortily","250 g mletého mäsa alebo kuracieho","100 g ryže","½ plechovky fazule","strúhaný syr","1 ČL rasce alebo kmínu, paprika, soľ"],["Uvar ryžu.","Mäso opeč na panvici s korením, pridaj scedenú fazuľu.","Na tortilu daj ryžu, mäso a syr.","Pevne zaroluj a krátko opeč na suchej panvici, aby sa spojila."]]
+  }
+};
 // hľadaný výraz pre rozvoz
 const KEYS = {
   italy:{salty:"pizza",cheesy:"cestoviny",fresh:"talianske",sweet:"tiramisu",warm:"lasagne"},
@@ -318,16 +372,26 @@ function finish(){
   const [hunger,crave,scene,cuisineRaw] = answers;
   const cuisine = cuisineRaw==="random" ? ["italy","japan","usa","mexico"][Math.floor(Math.random()*4)] : cuisineRaw;
   const m = MEALS[cuisine][crave];
-  current = {key:KEYS[cuisine][crave], name:m[0], emoji:m[1], persona:PERSONAS[scene], plan:plan(scene,m)+HUNGER[hunger], backups:m[4]};
+  current = {recipe:RECIPES[cuisine][crave], key:KEYS[cuisine][crave], name:m[0], emoji:m[1], persona:PERSONAS[scene], plan:plan(scene,m)+HUNGER[hunger], backups:m[4]};
   setTimeout(()=>{
     $("rEmoji").textContent = current.emoji;
     $("rPersona").textContent = "Tvoj chuťový typ: " + current.persona;
     $("rName").textContent = `${current.name} ${current.emoji}`;
     $("rPlan").textContent = current.plan;
     $("rKey").textContent = current.key;
+    const [rt, rtime, rserv, ring, rsteps] = current.recipe;
+    $("rcTitle").textContent = rt;
+    $("rcMeta").textContent = `⏱ ${rtime} · 🍽 ${rserv}`;
+    $("rcIng").innerHTML = ""; ring.forEach(x=>{const li=document.createElement("li");li.textContent=x;$("rcIng").appendChild(li)});
+    $("rcSteps").innerHTML = ""; rsteps.forEach(x=>{const li=document.createElement("li");li.textContent=x;$("rcSteps").appendChild(li)});
+    const rb = $("recipeBox");
+    rb.open = (scene==="home");
     // pri objednávke domov dáme rozvoz vyššie, inak nižšie pod plán
     const ob = $("orderBox"), tell = document.querySelector(".tell");
-    if(scene==="couch") $("rPlan").closest(".box").after(ob); else tell.after(ob);
+    const planBox = $("rPlan").closest(".box");
+    if(scene==="couch"){ planBox.after(ob); tell.after(rb); }
+    else if(scene==="home"){ planBox.after(rb); tell.after(ob); }
+    else { tell.after(rb); rb.after(ob); }
     $("rBackups").innerHTML = "";
     current.backups.forEach(b=>{const s=document.createElement("span");s.textContent=b;$("rBackups").appendChild(s)});
     $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
