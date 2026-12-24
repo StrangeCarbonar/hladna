@@ -148,6 +148,25 @@
   .rprotip b{color:var(--red)}
   .bkcard{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);animation:in .3s ease both}
   .bkcard h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin-bottom:6px}
+  .pantry-cta{text-align:center;margin-top:18px}
+  .pt-hint{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+  .pt-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .pt-chips button{font-family:inherit;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink);transition:all .15s}
+  .pt-chips button:hover{border-color:#cfb7be}
+  .pt-chips button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .pt-bar{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;font-size:13px;font-weight:600;color:var(--ink)}
+  .pt-clear{background:none;border:none;color:var(--muted);font-family:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}
+  .pt-results{display:flex;flex-direction:column;gap:10px}
+  .pt-card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+  .pt-head{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;padding:13px 14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .pt-emoji{font-size:24px;flex:0 0 auto}
+  .pt-info{flex:1}
+  .pt-info b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:18px;line-height:1.2}
+  .pt-info small{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .pt-chev{color:var(--red);font-size:18px;transition:transform .2s}
+  .pt-card.open .pt-chev{transform:rotate(180deg)}
+  .pt-body{display:none;padding:0 14px 14px !important}
+  .pt-card.open .pt-body{display:block}
   .end{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:all .3s;pointer-events:none;z-index:9}
   .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -178,6 +197,15 @@
         <button class="btn btn-ghost" id="idkBtn">Neviem, vyber ty.</button>
       </div>
       <p class="fine">Žiadne zlé odpovede. Okrem „vyber ty“. Skúšali sme. 💅</p>
+      <div class="pantry-cta"><button class="btn btn-ghost btn-sm" id="pantryBtn">🧺 Čo uvarím z toho, čo mám doma?</button></div>
+    </section>
+
+    <!-- PANTRY -->
+    <section class="screen" id="pantry">
+      <p class="eyebrow">🧺 Čo mám doma</p>
+      <h2 class="qtitle" style="text-align:center;margin:10px 0 18px">Z čoho dnes varíme?</h2>
+      <div id="pantryMain"></div>
+      <div class="qfoot"><button class="back" id="pantryBack">← Späť</button><span></span></div>
     </section>
 
     <!-- QUESTION -->
@@ -241,6 +269,10 @@
         </div>
         <p class="note">Nič za teba neposielame — doručenie je na tebe.</p>
       </div>
+      <details class="recipe" id="pantryInResult">
+        <summary><div><h4>Nechce sa ti toto?</h4><b>🧺 Vyber suroviny, ktoré máš doma</b></div><span class="chev">⌄</span></summary>
+        <div class="rbody" id="pantryResultBox"></div>
+      </details>
       <div class="end">
         <button class="btn btn-ghost btn-sm" id="notBtn">Toto nechcem 😅</button>
         <button class="btn btn-red btn-sm" id="againBtn">Skúsiť znova ↻</button>
@@ -369,6 +401,7 @@ function finish(){
       b.onclick=()=>toggleBackup(b,name);
       $("rBackups").appendChild(b);
     });
+    const pd=$("pantryInResult"); pd.open=false; $("pantryResultBox").innerHTML="";
     $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
     show("result");
   },2200);
@@ -431,5 +464,6 @@ idk.addEventListener("mouseenter", dodge);
 idk.addEventListener("touchstart", dodge, {passive:false});
 idk.addEventListener("click", dodge);
 </script>
+<script src="pantry.js"></script>
 </body>
 </html>
