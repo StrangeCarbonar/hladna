@@ -293,13 +293,13 @@
   <footer>vyrobené s 💗 pre teba · recepty zo sveta podľa <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a></footer>
   <div class="toast" id="toast"></div>
 
-<script src="recipes-main.js"></script>
-<script src="recipes-extra.js"></script>
-<script src="recipes-world-1.js"></script>
-<script src="recipes-world-2.js"></script>
-<script src="recipes-world-3.js"></script>
-<script src="recipes-world-4.js"></script>
-<script src="recipes-world-5.js"></script>
+<script src="recipes-main.js?v=20261224c"></script>
+<script src="recipes-extra.js?v=20261224c"></script>
+<script src="recipes-world-1.js?v=20261224c"></script>
+<script src="recipes-world-2.js?v=20261224c"></script>
+<script src="recipes-world-3.js?v=20261224c"></script>
+<script src="recipes-world-4.js?v=20261224c"></script>
+<script src="recipes-world-5.js?v=20261224c"></script>
 <script>
 const QUESTIONS = [
   { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aký veľký máš hlad? 👀", sub:"Úprimne. Toto je bezpečný priestor (pre snacky).",
@@ -396,13 +396,25 @@ function renderQ(){
 function next(){ if(step<3){step++;renderQ()} else finish() }
 
 let current = null;
+function loadError(e){
+  console.error(e);
+  const box=document.querySelector("#loading .loading");
+  box.innerHTML='<div class="plate">😅</div><h2>Niečo sa nenačítalo</h2><p>Skús obnoviť stránku — recepty sa načítajú znova.</p><button class="btn btn-red btn-sm" style="margin-top:16px" onclick="location.reload()">↻ Obnoviť stránku</button>';
+}
+let LOADING_HTML=null;
 function finish(){
+  const lb=document.querySelector("#loading .loading");
+  if(LOADING_HTML===null) LOADING_HTML=lb.innerHTML; else lb.innerHTML=LOADING_HTML;
   show("loading");
+  if(typeof RECIPES==="undefined" || typeof BRECIPES==="undefined"){ loadError("recepty sa nenačítali"); return; }
+  try{ finishInner(); }catch(e){ loadError(e); }
+}
+function finishInner(){
   const [hunger,crave,scene,cuisineRaw] = answers;
   const cuisine = cuisineRaw==="random" ? ["italy","japan","usa","mexico"][Math.floor(Math.random()*4)] : cuisineRaw;
   const m = MEALS[cuisine][crave];
   current = {recipe:RECIPES[cuisine][crave], key:KEYS[cuisine][crave], name:m[0], emoji:m[1], persona:PERSONAS[scene], backups:m[4]};
-  setTimeout(()=>{
+  setTimeout(()=>{ try{
     $("rEmoji").textContent = current.emoji;
     $("rPersona").textContent = "Tvoj chuťový typ: " + current.persona;
     $("rName").textContent = `${current.name} ${current.emoji}`;
@@ -419,7 +431,7 @@ function finish(){
     const pd=$("pantryInResult"); pd.open=false; $("pantryResultBox").innerHTML="";
     $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
     show("result");
-  },2200);
+  }catch(e){ loadError(e); } },2200);
 }
 function fillRecipe(el, time, serv, diff, ing, steps, tip, hunger){
   el.innerHTML = "";
@@ -480,6 +492,6 @@ idk.addEventListener("mouseenter", dodge);
 idk.addEventListener("touchstart", dodge, {passive:false});
 idk.addEventListener("click", dodge);
 </script>
-<script src="pantry.js"></script>
+<script src="pantry.js?v=20261224c"></script>
 </body>
 </html>
