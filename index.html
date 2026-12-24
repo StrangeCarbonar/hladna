@@ -149,6 +149,10 @@
   .bkcard{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);animation:in .3s ease both}
   .bkcard h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin-bottom:6px}
   .pantry-cta{text-align:center;margin-top:18px}
+  .pt-search{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:#fff;color:var(--ink)}
+  .pt-search:focus{outline:none;border-color:var(--red)}
+  .pt-more{align-self:center;margin-top:6px}
+  footer a{color:var(--muted)}
   .pt-hint{font-size:13.5px;color:var(--muted);margin-bottom:12px}
   .pt-chips{display:flex;flex-wrap:wrap;gap:8px}
   .pt-chips button{font-family:inherit;font-size:13px;font-weight:500;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink);transition:all .15s}
@@ -197,7 +201,7 @@
         <button class="btn btn-ghost" id="idkBtn">Neviem, vyber ty.</button>
       </div>
       <p class="fine">Žiadne zlé odpovede. Okrem „vyber ty“. Skúšali sme. 💅</p>
-      <div class="pantry-cta"><button class="btn btn-ghost btn-sm" id="pantryBtn">🧺 Čo uvarím z toho, čo mám doma?</button></div>
+      <div class="pantry-cta"><button class="btn btn-ghost btn-sm" id="pantryBtn">🧺 Čo uvarím z toho, čo mám doma? · 460+ receptov</button></div>
     </section>
 
     <!-- PANTRY -->
@@ -280,11 +284,16 @@
     </section>
   </main>
 
-  <footer>vyrobené s 💗 pre teba</footer>
+  <footer>vyrobené s 💗 pre teba · recepty zo sveta podľa <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a></footer>
   <div class="toast" id="toast"></div>
 
 <script src="recipes-main.js"></script>
 <script src="recipes-extra.js"></script>
+<script src="recipes-world-1.js"></script>
+<script src="recipes-world-2.js"></script>
+<script src="recipes-world-3.js"></script>
+<script src="recipes-world-4.js"></script>
+<script src="recipes-world-5.js"></script>
 <script>
 const QUESTIONS = [
   { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aký veľký máš hlad? 👀", sub:"Úprimne. Toto je bezpečný priestor (pre snacky).",
