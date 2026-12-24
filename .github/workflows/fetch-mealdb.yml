@@ -1,0 +1,60 @@
+name: Stiahnuť TheMealDB
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fetch-mealdb.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stiahnuť všetky jedlá (a–z)
+        run: |
+          mkdir -p data
+          python3 - <<'EOF'
+          import json, string, time, urllib.request
+          meals = {}
+          for ch in string.ascii_lowercase:
+              url = f"https://www.themealdb.com/api/json/v1/1/search.php?f={ch}"
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(url, timeout=30) as r:
+                          data = json.load(r)
+                      break
+                  except Exception as e:
+                      print("retry", ch, e); time.sleep(3)
+              else:
+                  continue
+              for m in (data.get("meals") or []):
+                  ing = []
+                  for i in range(1, 21):
+                      n = (m.get(f"strIngredient{i}") or "").strip()
+                      q = (m.get(f"strMeasure{i}") or "").strip()
+                      if n: ing.append([q, n])
+                  meals[m["idMeal"]] = {
+                      "id": m["idMeal"], "name": m["strMeal"],
+                      "category": m.get("strCategory"), "area": m.get("strArea"),
+                      "thumb": m.get("strMealThumb"),
+                      "ing": ing,
+                      "instructions": (m.get("strInstructions") or "").strip(),
+                  }
+              time.sleep(0.5)
+          out = sorted(meals.values(), key=lambda x: int(x["id"]))
+          json.dump(out, open("data/mealdb.json", "w"), ensure_ascii=False, indent=0)
+          print("meals:", len(out))
+          EOF
+
+      - name: Uložiť do repozitára
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/mealdb.json
+          git commit -m "Dáta z TheMealDB" || echo "bez zmien"
+          git push
