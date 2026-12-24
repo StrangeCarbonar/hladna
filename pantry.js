@@ -3,7 +3,7 @@
 // podľa ktorých sa automaticky nájde v zozname surovín receptu.
 const PANTRY = [
   {id:"kuracie", label:"🍗 Kuracie mäso", re:/kurac|krídel/i},
-  {id:"mlete", label:"🥩 Mleté mäso", re:/mlet/i},
+  {id:"mlete", label:"🥩 Mleté mäso", re:/mlet\S*\s+(hovädz|bravč|jahňac|mäs|steak)/i},
   {id:"hovadzie", label:"🐄 Hovädzie", re:/hovädz/i},
   {id:"sunka", label:"🥓 Šunka / slanina", re:/šunk|slanin|salám|morčac/i},
   {id:"ryba", label:"🐟 Ryba", re:/ryb|losos|tresk|tuniak/i},
