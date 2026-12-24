@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hladná? 💗</title>
+<meta name="description" content="Malý kvíz na veľmi veľkú otázku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1f1; --card:#fffdfc; --ink:#3a2a33; --muted:#8c7f86;
+    --red:#c2304f; --red-dark:#a6243f; --pink:#f7dfe5; --cream:#fbf3e3;
+    --line:#ece3e5; --gold:#e9b65c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 600px at 50% -10%,#fff 0%,var(--bg) 60%) fixed;
+    display:flex;flex-direction:column;align-items:center;min-height:100vh;
+    padding:28px 16px 24px;-webkit-font-smoothing:antialiased;
+  }
+  .hotline{align-self:flex-start;font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--muted);text-transform:uppercase;margin:0 0 22px 4px}
+  .card{
+    position:relative;width:100%;max-width:640px;background:var(--card);
+    border-radius:22px;box-shadow:0 20px 60px -25px rgba(120,40,70,.25),0 2px 6px rgba(0,0,0,.03);
+    padding:44px 40px 34px;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--red),#e2647e 55%,var(--gold))}
+  .screen{display:none;animation:in .45s ease both}
+  .screen.active{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;color:var(--muted);text-align:center}
+  .serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400}
+
+  /* Intro */
+  .big-title{font-family:"DM Serif Display",Georgia,serif;text-align:center;line-height:.95;margin:16px 0 18px;font-size:clamp(40px,9vw,68px);letter-spacing:-.01em;text-transform:uppercase}
+  .big-title .l1{color:var(--ink)} .big-title .l2{color:var(--red)}
+  .sub{text-align:center;color:#6b5d65;font-size:15px}
+  .floaties{position:relative;height:170px;margin:8px 0}
+  .floaties span{position:absolute;font-size:22px;animation:float 4s ease-in-out infinite}
+  .floaties span:nth-child(1){left:22%;top:12%;color:var(--ink)}
+  .floaties span:nth-child(2){left:62%;top:22%;animation-delay:-1.2s;font-size:18px}
+  .floaties span:nth-child(3){left:58%;top:62%;animation-delay:-2.1s}
+  .floaties span:nth-child(4){left:30%;top:66%;animation-delay:-3s;font-size:18px}
+  .floaties span:nth-child(5){left:80%;top:50%;animation-delay:-.6s;font-size:16px}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(6deg)}}
+  .tagline{text-align:center;font-family:"DM Serif Display",serif;font-style:italic;color:#5c4b55;margin-bottom:22px}
+  .intro-actions{position:relative;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;min-height:64px}
+  .btn{
+    font-family:inherit;font-weight:600;font-size:15px;border:none;cursor:pointer;border-radius:999px;
+    padding:16px 30px;transition:transform .15s ease,box-shadow .2s ease,background .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(194,48,79,.7)}
+  .btn-red:hover{background:var(--red-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+  .btn-sm{padding:11px 18px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  #idkBtn{position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  .fine{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}
+
+  /* Questions */
+  .qhead{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px}
+  .bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:26px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#e2647e);border-radius:9px;transition:width .5s ease}
+  .qlabel{font-size:10.5px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .qtitle{font-family:"DM Serif Display",serif;font-size:clamp(26px,5.6vw,36px);line-height:1.12;margin-bottom:8px}
+  .qsub{color:var(--muted);font-size:13.5px;margin-bottom:22px}
+  .opts{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 20px;font-family:inherit;
+    font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:all .18s ease;
+  }
+  .opt .arr{color:var(--muted);transition:transform .18s}
+  .opt:hover{border-color:#cfb7be;box-shadow:0 8px 20px -14px rgba(120,40,70,.45);transform:translateY(-1px)}
+  .opt:hover .arr{transform:translateX(3px);color:var(--red)}
+  .opt.picked{background:var(--pink);border-color:var(--red)}
+  .qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px}
+  .back{background:none;border:none;color:var(--muted);font-family:inherit;font-weight:600;cursor:pointer;font-size:13px}
+  .back:hover{color:var(--ink)}
+  .back[hidden]{visibility:hidden;display:block}
+  .hint{color:#c4b9be}
+
+  /* Loading */
+  .loading{text-align:center;padding:40px 0 30px}
+  .plate{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 8px #f3eded,0 10px 26px -12px rgba(0,0,0,.25);display:grid;place-items:center;font-size:34px;animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px}
+  .loading p{color:var(--muted);font-size:13px;margin-top:6px}
+  .dots{margin-top:14px;display:flex;justify-content:center;gap:6px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--red);animation:dot 1s infinite}
+  .dots i:nth-child(2){background:var(--gold);animation-delay:.15s}
+  .dots i:nth-child(3){background:#e2647e;animation-delay:.3s}
+  @keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+  /* Result */
+  .verdict{font-family:"DM Serif Display",serif;color:var(--red);text-align:center;font-size:clamp(24px,5.4vw,34px);margin:10px 0 24px}
+  .match{display:flex;gap:22px;align-items:center;padding:24px;border-radius:20px;background:linear-gradient(110deg,#fbe4ea,var(--cream));margin-bottom:14px}
+  .match .plate{animation:none;flex:0 0 auto;width:110px;height:110px;font-size:46px;background:#fff6f8;box-shadow:inset 0 0 0 9px #f6dbe2,0 10px 26px -14px rgba(0,0,0,.3)}
+  .match small{display:block;font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#7a6870;margin-bottom:6px}
+  .match h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(26px,5.6vw,38px);line-height:1.05}
+  .box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;background:#fff}
+  .box h4{font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#7a6870;margin-bottom:8px}
+  .box p{font-size:15px;line-height:1.5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{background:var(--pink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:500}
+  .tell{background:linear-gradient(180deg,#fbe9ee,#f8e3e9);border-radius:18px;padding:24px 18px;text-align:center;margin:18px 0 18px}
+  .tell h4{font-family:"DM Serif Display",serif;font-weight:400;font-size:24px;text-transform:uppercase;margin-bottom:14px}
+  .tell .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .tell .note{font-size:12px;color:var(--muted);margin-top:12px}
+  a.btn{text-decoration:none;display:inline-block}
+  .end{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:all .3s;pointer-events:none;z-index:9}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:22px;font-size:12px;color:var(--muted)}
+
+  @media (max-width:520px){
+    .card{padding:36px 20px 26px;border-radius:18px}
+    .match{flex-direction:column;text-align:center;padding:22px 16px}
+    .match .plate{width:90px;height:90px;font-size:38px}
+    .opt{padding:15px 16px;font-size:14.5px}
+    .btn{padding:15px 24px}
+  }
+</style>
+</head>
+<body>
+  <div class="hotline">🍽️ Hladná?</div>
+
+  <main class="card">
+    <!-- INTRO -->
+    <section class="screen active" id="intro">
+      <p class="eyebrow">✦ Malý kvíz na veľmi veľkú otázku ✦</p>
+      <h1 class="big-title"><span class="l1">Čo by si</span><br><span class="l2">chcela jesť? 💗</span></h1>
+      <p class="sub">Tvoj priateľ sa snaží vymyslieť, čo ti má zohnať…</p>
+      <div class="floaties" aria-hidden="true"><span>♡</span><span>✦</span><span>🍒</span><span>🍓</span><span>✧</span></div>
+      <p class="tagline">Tvoj apetít sa pripojil do chatu.</p>
+      <div class="intro-actions">
+        <button class="btn btn-red" id="startBtn">Dobre, vyberiem si. →</button>
+        <button class="btn btn-ghost" id="idkBtn">Neviem, vyber ty.</button>
+      </div>
+      <p class="fine">Žiadne zlé odpovede. Okrem „vyber ty“. Skúšali sme. 💅</p>
+    </section>
+
+    <!-- QUESTION -->
+    <section class="screen" id="quiz">
+      <div class="qhead"><span id="qCount">Otázka 1 zo 4</span><span id="qPct">25 % lahodne rozhodnutá</span></div>
+      <div class="bar"><i id="qBar" style="width:25%"></i></div>
+      <p class="qlabel" id="qLabel"></p>
+      <h2 class="qtitle" id="qTitle"></h2>
+      <p class="qsub" id="qSub"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="qfoot">
+        <button class="back" id="backBtn">← Späť</button>
+        <span class="hint">Vyber, čo cítiš →</span>
+      </div>
+    </section>
+
+    <!-- LOADING -->
+    <section class="screen" id="loading">
+      <div class="loading">
+        <div class="plate">🍴</div>
+        <h2>Sekundu, krásavica…</h2>
+        <p>Hľadáme tvoje dokonalé jedlo.</p>
+        <div class="dots"><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="result">
+      <p class="eyebrow">Tvoje dokonalé jedlo je…</p>
+      <h2 class="verdict">💌 verdikt od bohov jedla 💌</h2>
+      <div class="match">
+        <div class="plate" id="rEmoji">🍣</div>
+        <div>
+          <small id="rPersona">Tvoja chuťová osobnosť: Elegantná gurmánka</small>
+          <h3 id="rName">Sushi &amp; Tempura Date Night</h3>
+        </div>
+      </div>
+      <div class="box">
+        <h4>Tvoj dokonalý plán 💗</h4>
+        <p id="rPlan"></p>
+      </div>
+      <div class="box">
+        <h4>Záložné možnosti (lebo možnosti)</h4>
+        <div class="chips" id="rBackups"></div>
+      </div>
+      <div class="tell">
+        <h4>Teraz to povedz priateľovi 💗</h4>
+        <div class="row">
+          <a class="btn btn-red btn-sm" id="sendBtn" href="#" target="_blank" rel="noopener">→ Pošli mu moje jedlo 💌</a>
+          <button class="btn btn-ghost btn-sm" id="copyBtn">❐ Skopírovať plán</button>
+        </div>
+        <p class="note">Nič za teba neposielame — doručenie je na tebe.</p>
+      </div>
+      <div class="end">
+        <button class="btn btn-ghost btn-sm" id="notBtn">Toto nechcem 😅</button>
+        <button class="btn btn-red btn-sm" id="againBtn">Skúsiť znova ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>vyrobené s 💗 pre teba</footer>
+  <div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aká si hladná? 👀", sub:"Buď úprimná. Toto je bezpečný priestor (pre snacky).",
+    opts:[["starving","Umieram od hladu"],["meal","Som hladná na poriadne jedlo"],["little","Som trochu hladná, ale nie veľmi"],["snack","Úprimne, stačil by mi snack"],["notyet","Nie som hladná, kým niekto nespomenie jedlo"]]},
+  { label:"Otázka 02 · Kontrola chutí", title:"Čo znie práve teraz NAJLEPŠIE?", sub:"Tvoje chute si vypýtali slovo.",
+    opts:[["salty","Niečo slané a chrumkavé 🍟"],["cheesy","Niečo syrové a upokojujúce 🧀"],["fresh","Niečo čerstvé a ľahké 🥑"],["sweet","Niečo sladké a hriešne 🍰"],["warm","Niečo teplé, slané a sýte 🍲"]]},
+  { label:"Otázka 03 · Kontrola chutí", title:"Ako to dnes večer vidíme s jedlom? 💌", sub:"Nastav scénu. Tvoj priateľ si robí poznámky.",
+    opts:[["fancy","Rande v elegantnej reštaurácii — chcem sa vyobliekať 💃"],["couch","Objednať jedlo domov a jesť na gauči 🛋️"],["home","Milá večera doma, niečo útulné 🕯️"],["casual","Ísť niekam na pohodu, nič extra 🍔"],["surprise","Chcem byť prekvapená — naplánuj mi celý večer 💗"]]},
+  { label:"Otázka 04 · Kontrola chutí", title:"Ktorá kuchyňa znie najlepšie? 🌍", sub:"Len vyber krajinu — ďalšie rozhodnutia zatiaľ nie.",
+    opts:[["italy","Taliansko 🇮🇹"],["japan","Japonsko 🇯🇵"],["usa","USA 🇺🇸"],["mexico","Mexiko 🇲🇽"],["random","Prekvap ma ✨"]]}
+];
+
+// jedlo[kuchyňa][chuť] = [name, emoji, place, detail, [backups]]
+const MEALS = {
+  italy:{
+    salty:["Večer s pizzou a kalamármi","🍕","pizzeriu","tenkú pizzu a zlatisté vyprážané kalamáre",["Arancini","Cesnaková focaccia"]],
+    cheesy:["Večer s cacio e pepe a burratou","🧀","útulnú trattoriu","krémové cacio e pepe a čerstvú burratu na delenie",["Pizza štyri syry","Zapekané lasagne"]],
+    fresh:["Večer s caprese a morskými plodmi","🍅","taliansku reštauráciu","šalát caprese a citrónové linguine s morskými plodmi",["Bruschetty","Cestoviny s pestom"]],
+    sweet:["Rande s cestovinami a tiramisu","🍰","taliansku cukráreň","malé cestoviny a potom tiramisu s cannoli",["Výlet na gelato","Panna cotta"]],
+    warm:["Večer s lasagnami a cesnakovým chlebom","🍝","rodinnú trattoriu","bublajúce lasagne s teplým cesnakovým chlebom",["Špagety s mäsovými guľkami","Hubové rizoto"]]
+  },
+  japan:{
+    salty:["Večer s chrumkavým katsu a gyozami","🍱","japonskú izakayu","zlatisté kuracie katsu a chrumkavé gyozy",["Kuracie karaage","Tempura udon"]],
+    cheesy:["Večer so syrovým ramenom a takoyaki","🍜","ramen bar","syrový ramen a k tomu takoyaki",["Okonomiyaki","Syrové katsu"]],
+    fresh:["Rande so sushi a tempurou","🍣","sushi reštauráciu","čerstvé lososové rolky a chrumkavú tempuru",["Čerstvá poke bowl","Japonské knedlíčky a rezance"]],
+    sweet:["Rande s mochi a matchou","🍡","japonskú kaviareň","ľahké bento a potom mochi a matcha dezerty",["Japonské nadýchané palacinky","Taiyaki"]],
+    warm:["Večer s tonkotsu ramenom","🍜","ramen podnik","bohatý tonkotsu ramen s mäkkým vajíčkom",["Kuracie kari s ryžou","Hovädzí udon"]]
+  },
+  usa:{
+    salty:["Večer s burgermi a hranolkami","🍔","burgráreň","smash burgery a kopu hranoliek",["Vyprážané kuracie stripsy","Plnené nachos"]],
+    cheesy:["Večer s mac & cheese a mini burgermi","🧀","americký diner","zapekané mac & cheese a mini burgery",["Grilovaný syrový sendvič s paradajkovou polievkou","Philly cheesesteak"]],
+    fresh:["Večer s cobb šalátom a wrapmi","🥗","brunch bistro","cobb šalát a wrapy s grilovaným kuracím",["Açaí bowl","Sendvič s morkou a avokádom"]],
+    sweet:["Večer s palacinkami a milkshakmi","🥞","retro diner","nadýchané palacinky a hustý milkshake",["Brownie pohár","Výlet na donuty"]],
+    warm:["Večer s BBQ rebierkami","🍖","BBQ smokehouse","údené BBQ rebierka s kukuričným chlebom",["Kurací pot pie","Chili cheese hranolky"]]
+  },
+  mexico:{
+    salty:["Večer s nachos a chrumkavými tacos","🌮","taqueriu","plnené nachos a chrumkavé tacos",["Nachos s guacamole","Taquitos"]],
+    cheesy:["Večer s quesadillami a quesom","🧀","mexickú cantinu","ťahavé quesadilly s miskou syrovej omáčky",["Enchiladas","Syrové burrito"]],
+    fresh:["Večer s rybacími tacos a guacamole","🥑","plážový taco podnik","rybacie tacos s čerstvým guacamole a salsou",["Burrito bowl","Ceviche"]],
+    sweet:["Večer s tacos a churros","🍩","taco podnik","pár tacos a potom churros v čokoláde",["Tres leches torta","Mexická horúca čokoláda"]],
+    warm:["Večer s burritom a birriou","🌯","mexickú reštauráciu","veľké burrito a birria tacos na namáčanie",["Kuracie fajitas","Tortillová polievka"]]
+  }
+};
+
+const PERSONAS = {
+  fancy:"Elegantná gurmánka", couch:"Kráľovná gauča", home:"Domáca romantička",
+  casual:"Pohodová labužníčka", surprise:"Hlavná postava"
+};
+function plan(scene, m){
+  const [ , , place, detail] = m;
+  switch(scene){
+    case "fancy":   return `Rezervujte ${place} na ${detail} a k tomu pekný outfit.`;
+    case "couch":   return `Objednajte ${detail} rovno na gauč, k tomu deky a obľúbený seriál.`;
+    case "home":    return `Pripravte si spolu doma ${detail} — sviečky nepovinné, ale veľmi odporúčané.`;
+    case "casual":  return `Zájdite niekam na pohodu na ${detail}. Žiadny dress code, len vibes.`;
+    default:        return `On naplánuje celý večer a zoberie ťa na ${detail} — ty len prídeš a budeš vyzerať krásne.`;
+  }
+}
+const HUNGER = {
+  starving:" Objednaj si prílohu navyše. Ver nám.", meal:"", little:" Delené taniere sú tvoji kamaráti.",
+  snack:" Malé porcie, veľká láska.", notyet:" (Hlad príde, keď to dorazí. Vieme.)"
+};
+
+let answers = [], step = 0;
+const $ = id => document.getElementById(id);
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+
+function renderQ(){
+  const q = QUESTIONS[step], pct = (step+1)*25;
+  $("qCount").textContent = `Otázka ${step+1} zo 4`;
+  $("qPct").textContent = `${pct} % lahodne rozhodnutá`;
+  $("qBar").style.width = pct+"%";
+  $("qLabel").textContent = q.label; $("qTitle").textContent = q.title; $("qSub").textContent = q.sub;
+  const box = $("qOpts"); box.innerHTML = "";
+  q.opts.forEach(([val,text])=>{
+    const b = document.createElement("button"); b.className="opt";
+    if(answers[step]===val) b.classList.add("picked");
+    b.innerHTML = `<span></span><span class="arr">→</span>`; b.firstChild.textContent = text;
+    b.onclick = ()=>{ answers[step]=val; b.classList.add("picked"); setTimeout(next,220); };
+    box.appendChild(b);
+  });
+  const sec = $("quiz"); sec.style.animation="none"; sec.offsetHeight; sec.style.animation="";
+}
+function next(){ if(step<3){step++;renderQ()} else finish() }
+
+let current = null;
+function finish(){
+  show("loading");
+  const [hunger,crave,scene,cuisineRaw] = answers;
+  const cuisine = cuisineRaw==="random" ? ["italy","japan","usa","mexico"][Math.floor(Math.random()*4)] : cuisineRaw;
+  const m = MEALS[cuisine][crave];
+  current = {name:m[0], emoji:m[1], persona:PERSONAS[scene], plan:plan(scene,m)+HUNGER[hunger], backups:m[4]};
+  setTimeout(()=>{
+    $("rEmoji").textContent = current.emoji;
+    $("rPersona").textContent = "Tvoja chuťová osobnosť: " + current.persona;
+    $("rName").textContent = `${current.name} ${current.emoji}`;
+    $("rPlan").textContent = current.plan;
+    $("rBackups").innerHTML = "";
+    current.backups.forEach(b=>{const s=document.createElement("span");s.textContent=b;$("rBackups").appendChild(s)});
+    $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+    show("result");
+  },2200);
+}
+function shareText(){
+  return `💌 Moje jedlo: ${current.name} ${current.emoji}\n\nPlán: ${current.plan}\n\nZáložné možnosti: ${current.backups.join(", ")}\n\nTeraz je to na tebe, zlato 💗`;
+}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2000)}
+
+$("startBtn").onclick = ()=>{answers=[];step=0;renderQ();show("quiz")};
+$("backBtn").onclick = ()=>{ if(step>0){step--;renderQ()} else show("intro") };
+$("againBtn").onclick = ()=>{answers=[];step=0;show("intro")};
+$("notBtn").onclick = ()=>{step=1;answers.length=2;answers[1]=undefined;renderQ();show("quiz")};
+$("copyBtn").onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(shareText()); toast("Skopírované! Teraz mu to pošli 💗") }
+  catch(e){ toast("Nepodarilo sa skopírovať — sprav screenshot 📸") }
+};
+
+// The "Idk, you choose." button refuses to be clicked
+const idk = $("idkBtn");
+const lines = ["Neviem, vyber ty.","Pekný pokus 😌","Nie.","To nie je možnosť, zlato","Proste niečo vyber 🙃","Zvládneš to 💪","Stále nie 💅"];
+let tries = 0;
+function dodge(e){
+  e.preventDefault();
+  tries++;
+  const x = (Math.random()*2-1) * Math.min(140, window.innerWidth/3);
+  const y = (Math.random()*2-1) * 50;
+  idk.style.transform = `translate(${x}px,${y}px) rotate(${(Math.random()*2-1)*8}deg)`;
+  idk.textContent = lines[Math.min(tries, lines.length-1)];
+}
+idk.addEventListener("mouseenter", dodge);
+idk.addEventListener("touchstart", dodge, {passive:false});
+idk.addEventListener("click", dodge);
+</script>
+</body>
+</html>
