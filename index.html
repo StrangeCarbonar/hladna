@@ -148,6 +148,8 @@
   .rprotip b{color:var(--red)}
   .bkcard{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);animation:in .3s ease both}
   .bkcard h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin-bottom:6px}
+  .pantry-quiz{text-align:center;margin:24px 0 4px;padding:18px;border-radius:16px;background:linear-gradient(180deg,#fbe9ee,#f8e3e9)}
+  .pantry-quiz p{font-size:14px;color:#6b5d65;margin-bottom:10px}
   .pantry-cta{text-align:center;margin-top:18px}
   .pt-search{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:#fff;color:var(--ink)}
   .pt-search:focus{outline:none;border-color:var(--red)}
@@ -209,6 +211,10 @@
       <p class="eyebrow">🧺 Čo mám doma</p>
       <h2 class="qtitle" style="text-align:center;margin:10px 0 18px">Z čoho dnes varíme?</h2>
       <div id="pantryMain"></div>
+      <div class="pantry-quiz">
+        <p>Nevieš sa rozhodnúť ani tak? 🤷</p>
+        <button class="btn btn-red btn-sm" id="pantryQuiz">🎲 Radšej mi vyber kvízom</button>
+      </div>
       <div class="qfoot"><button class="back" id="pantryBack">← Späť</button><span></span></div>
     </section>
 
@@ -445,6 +451,7 @@ function shareText(){
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2000)}
 
 $("startBtn").onclick = ()=>{answers=[];step=0;renderQ();show("quiz")};
+$("pantryQuiz").onclick = ()=>{answers=[];step=0;renderQ();show("quiz")};
 $("backBtn").onclick = ()=>{ if(step>0){step--;renderQ()} else show("intro") };
 $("againBtn").onclick = ()=>{answers=[];step=0;show("intro")};
 $("notBtn").onclick = ()=>{step=1;answers.length=2;answers[1]=undefined;renderQ();show("quiz")};
