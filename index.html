@@ -134,8 +134,8 @@
     <!-- INTRO -->
     <section class="screen active" id="intro">
       <p class="eyebrow">✦ Malý kvíz na veľmi veľkú otázku ✦</p>
-      <h1 class="big-title"><span class="l1">Čo by si</span><br><span class="l2">chcela jesť? 💗</span></h1>
-      <p class="sub">Tvoj priateľ sa snaží vymyslieť, čo ti má zohnať…</p>
+      <h1 class="big-title"><span class="l1">Na čo to</span><br><span class="l2">dnes bude? 💗</span></h1>
+      <p class="sub">Nevieš sa rozhodnúť? Poďme to vyriešiť…</p>
       <div class="floaties" aria-hidden="true"><span>♡</span><span>✦</span><span>🍒</span><span>🍓</span><span>✧</span></div>
       <p class="tagline">Tvoj apetít sa pripojil do chatu.</p>
       <div class="intro-actions">
@@ -147,7 +147,7 @@
 
     <!-- QUESTION -->
     <section class="screen" id="quiz">
-      <div class="qhead"><span id="qCount">Otázka 1 zo 4</span><span id="qPct">25 % lahodne rozhodnutá</span></div>
+      <div class="qhead"><span id="qCount">Otázka 1 zo 4</span><span id="qPct">25 % lahodne rozhodnuté</span></div>
       <div class="bar"><i id="qBar" style="width:25%"></i></div>
       <p class="qlabel" id="qLabel"></p>
       <h2 class="qtitle" id="qTitle"></h2>
@@ -163,7 +163,7 @@
     <section class="screen" id="loading">
       <div class="loading">
         <div class="plate">🍴</div>
-        <h2>Sekundu, krásavica…</h2>
+        <h2>Sekundu, hladošík…</h2>
         <p>Hľadáme tvoje dokonalé jedlo.</p>
         <div class="dots"><i></i><i></i><i></i></div>
       </div>
@@ -176,7 +176,7 @@
       <div class="match">
         <div class="plate" id="rEmoji">🍣</div>
         <div>
-          <small id="rPersona">Tvoja chuťová osobnosť: Elegantná gurmánka</small>
+          <small id="rPersona">Tvoj chuťový typ: Fajnšmeker</small>
           <h3 id="rName">Sushi &amp; Tempura Date Night</h3>
         </div>
       </div>
@@ -189,9 +189,9 @@
         <div class="chips" id="rBackups"></div>
       </div>
       <div class="tell">
-        <h4>Teraz to povedz priateľovi 💗</h4>
+        <h4>Teraz to pošli ďalej 💗</h4>
         <div class="row">
-          <a class="btn btn-red btn-sm" id="sendBtn" href="#" target="_blank" rel="noopener">→ Pošli mu moje jedlo 💌</a>
+          <a class="btn btn-red btn-sm" id="sendBtn" href="#" target="_blank" rel="noopener">→ Poslať moje jedlo 💌</a>
           <button class="btn btn-ghost btn-sm" id="copyBtn">❐ Skopírovať plán</button>
         </div>
         <p class="note">Nič za teba neposielame — doručenie je na tebe.</p>
@@ -208,12 +208,12 @@
 
 <script>
 const QUESTIONS = [
-  { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aká si hladná? 👀", sub:"Buď úprimná. Toto je bezpečný priestor (pre snacky).",
-    opts:[["starving","Umieram od hladu"],["meal","Som hladná na poriadne jedlo"],["little","Som trochu hladná, ale nie veľmi"],["snack","Úprimne, stačil by mi snack"],["notyet","Nie som hladná, kým niekto nespomenie jedlo"]]},
+  { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aký veľký máš hlad? 👀", sub:"Úprimne. Toto je bezpečný priestor (pre snacky).",
+    opts:[["starving","Umieram od hladu"],["meal","Mám chuť na poriadne jedlo"],["little","Trochu hlad mám, ale nie veľký"],["snack","Úprimne, stačil by mi snack"],["notyet","Hlad príde, až keď niekto spomenie jedlo"]]},
   { label:"Otázka 02 · Kontrola chutí", title:"Čo znie práve teraz NAJLEPŠIE?", sub:"Tvoje chute si vypýtali slovo.",
     opts:[["salty","Niečo slané a chrumkavé 🍟"],["cheesy","Niečo syrové a upokojujúce 🧀"],["fresh","Niečo čerstvé a ľahké 🥑"],["sweet","Niečo sladké a hriešne 🍰"],["warm","Niečo teplé, slané a sýte 🍲"]]},
-  { label:"Otázka 03 · Kontrola chutí", title:"Ako to dnes večer vidíme s jedlom? 💌", sub:"Nastav scénu. Tvoj priateľ si robí poznámky.",
-    opts:[["fancy","Rande v elegantnej reštaurácii — chcem sa vyobliekať 💃"],["couch","Objednať jedlo domov a jesť na gauči 🛋️"],["home","Milá večera doma, niečo útulné 🕯️"],["casual","Ísť niekam na pohodu, nič extra 🍔"],["surprise","Chcem byť prekvapená — naplánuj mi celý večer 💗"]]},
+  { label:"Otázka 03 · Kontrola chutí", title:"Ako to dnes večer vidíme s jedlom? 💌", sub:"Nastav scénu. Robíme si poznámky.",
+    opts:[["fancy","Rande v elegantnej reštaurácii — chcem sa vyobliekať 💃"],["couch","Objednať jedlo domov a jesť na gauči 🛋️"],["home","Milá večera doma, niečo útulné 🕯️"],["casual","Ísť niekam na pohodu, nič extra 🍔"],["surprise","Prekvapte ma — nech mi niekto naplánuje celý večer 💗"]]},
   { label:"Otázka 04 · Kontrola chutí", title:"Ktorá kuchyňa znie najlepšie? 🌍", sub:"Len vyber krajinu — ďalšie rozhodnutia zatiaľ nie.",
     opts:[["italy","Taliansko 🇮🇹"],["japan","Japonsko 🇯🇵"],["usa","USA 🇺🇸"],["mexico","Mexiko 🇲🇽"],["random","Prekvap ma ✨"]]}
 ];
@@ -251,8 +251,8 @@ const MEALS = {
 };
 
 const PERSONAS = {
-  fancy:"Elegantná gurmánka", couch:"Kráľovná gauča", home:"Domáca romantička",
-  casual:"Pohodová labužníčka", surprise:"Hlavná postava"
+  fancy:"Fajnšmeker", couch:"Gaučový profík", home:"Útulný domased",
+  casual:"Pohodový labužník", surprise:"Hlavná postava"
 };
 function plan(scene, m){
   const [ , , place, detail] = m;
@@ -261,7 +261,7 @@ function plan(scene, m){
     case "couch":   return `Objednajte ${detail} rovno na gauč, k tomu deky a obľúbený seriál.`;
     case "home":    return `Pripravte si spolu doma ${detail} — sviečky nepovinné, ale veľmi odporúčané.`;
     case "casual":  return `Zájdite niekam na pohodu na ${detail}. Žiadny dress code, len vibes.`;
-    default:        return `On naplánuje celý večer a zoberie ťa na ${detail} — ty len prídeš a budeš vyzerať krásne.`;
+    default:        return `Nech niekto naplánuje celý večer a zoberie ťa na ${detail} — ty len prídeš a užívaš si.`;
   }
 }
 const HUNGER = {
@@ -276,7 +276,7 @@ function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.to
 function renderQ(){
   const q = QUESTIONS[step], pct = (step+1)*25;
   $("qCount").textContent = `Otázka ${step+1} zo 4`;
-  $("qPct").textContent = `${pct} % lahodne rozhodnutá`;
+  $("qPct").textContent = `${pct} % lahodne rozhodnuté`;
   $("qBar").style.width = pct+"%";
   $("qLabel").textContent = q.label; $("qTitle").textContent = q.title; $("qSub").textContent = q.sub;
   const box = $("qOpts"); box.innerHTML = "";
@@ -300,7 +300,7 @@ function finish(){
   current = {name:m[0], emoji:m[1], persona:PERSONAS[scene], plan:plan(scene,m)+HUNGER[hunger], backups:m[4]};
   setTimeout(()=>{
     $("rEmoji").textContent = current.emoji;
-    $("rPersona").textContent = "Tvoja chuťová osobnosť: " + current.persona;
+    $("rPersona").textContent = "Tvoj chuťový typ: " + current.persona;
     $("rName").textContent = `${current.name} ${current.emoji}`;
     $("rPlan").textContent = current.plan;
     $("rBackups").innerHTML = "";
@@ -310,7 +310,7 @@ function finish(){
   },2200);
 }
 function shareText(){
-  return `💌 Moje jedlo: ${current.name} ${current.emoji}\n\nPlán: ${current.plan}\n\nZáložné možnosti: ${current.backups.join(", ")}\n\nTeraz je to na tebe, zlato 💗`;
+  return `💌 Moje jedlo: ${current.name} ${current.emoji}\n\nPlán: ${current.plan}\n\nZáložné možnosti: ${current.backups.join(", ")}\n\nKto ide so mnou? 😋`;
 }
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2000)}
 
@@ -319,13 +319,13 @@ $("backBtn").onclick = ()=>{ if(step>0){step--;renderQ()} else show("intro") };
 $("againBtn").onclick = ()=>{answers=[];step=0;show("intro")};
 $("notBtn").onclick = ()=>{step=1;answers.length=2;answers[1]=undefined;renderQ();show("quiz")};
 $("copyBtn").onclick = async ()=>{
-  try{ await navigator.clipboard.writeText(shareText()); toast("Skopírované! Teraz mu to pošli 💗") }
+  try{ await navigator.clipboard.writeText(shareText()); toast("Skopírované! Teraz to pošli ďalej 💗") }
   catch(e){ toast("Nepodarilo sa skopírovať — sprav screenshot 📸") }
 };
 
 // The "Idk, you choose." button refuses to be clicked
 const idk = $("idkBtn");
-const lines = ["Neviem, vyber ty.","Pekný pokus 😌","Nie.","To nie je možnosť, zlato","Proste niečo vyber 🙃","Zvládneš to 💪","Stále nie 💅"];
+const lines = ["Neviem, vyber ty.","Pekný pokus 😌","Nie.","To nie je možnosť 😌","Proste niečo vyber 🙃","Zvládneš to 💪","Stále nie 💅"];
 let tries = 0;
 function dodge(e){
   e.preventDefault();
