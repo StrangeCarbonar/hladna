@@ -129,8 +129,10 @@
   .rbody{padding:0 20px 20px}
   .rmeta{font-size:12.5px;color:var(--muted);margin-bottom:14px}
   .rbody h5{font-size:10.5px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:#7a6870;margin:14px 0 8px}
-  .rbody ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-  .rbody ul li{background:var(--cream);border-radius:999px;padding:7px 13px;font-size:13px}
+  .rbody ul{list-style:none;background:var(--cream);border-radius:12px;padding:10px 14px}
+  .rbody ul li{position:relative;padding:5px 0 5px 18px;font-size:14px;line-height:1.4;border-bottom:1px dashed #ecdcc4}
+  .rbody ul li:last-child{border-bottom:none}
+  .rbody ul li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--red);opacity:.7}
   .rbody ol{padding-left:0;list-style:none;counter-reset:st}
   .rbody ol li{counter-increment:st;position:relative;padding:0 0 12px 36px;font-size:14.5px;line-height:1.45}
   .rbody ol li::before{content:counter(st);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--pink);color:var(--red);font-weight:700;font-size:12px;display:grid;place-items:center}
@@ -142,6 +144,8 @@
   .chips button.active{background:var(--red);color:#fff}
   .chips button::after{content:" ⌄";opacity:.6}
   .chips button.active::after{content:" ⌃"}
+  .rprotip{margin-top:6px;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45}
+  .rprotip b{color:var(--red)}
   .bkcard{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);animation:in .3s ease both}
   .bkcard h3{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;margin-bottom:6px}
   .end{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -247,6 +251,8 @@
   <footer>vyrobené s 💗 pre teba</footer>
   <div class="toast" id="toast"></div>
 
+<script src="recipes-main.js"></script>
+<script src="recipes-extra.js"></script>
 <script>
 const QUESTIONS = [
   { label:"Otázka 01 · Kontrola chutí", title:"Najprv to hlavné… aký veľký máš hlad? 👀", sub:"Úprimne. Toto je bezpečný priestor (pre snacky).",
@@ -291,81 +297,9 @@ const MEALS = {
   }
 };
 
-// jednoduché recepty: [názov, čas, porcie, [suroviny], [postup]]
-const RECIPES = {
-  italy:{
-    salty:["Rýchla pizza na tortille","15 min","2 porcie",["2 tortily","4 PL paradajkového pretlaku","1 mozzarella","4 plátky šunky alebo salámy","oregano, soľ"],["Rozohrej rúru na 220 °C.","Tortily polož na plech s papierom a natri ich pretlakom, osoľ a posyp oreganom.","Pridaj natrhanú mozzarellu a šunku.","Peč 8–10 minút, kým sa syr neroztopí a okraje nie sú chrumkavé."]],
-    cheesy:["Cacio e pepe","15 min","2 porcie",["200 g špagiet","60 g pecorina alebo parmezánu","čerstvo mleté čierne korenie","soľ"],["Uvar špagety v osolenej vode o minútu kratšie, než píše obal. Odlož si hrnček vody z cestovín.","Na suchej panvici krátko opraž poriadnu dávku korenia.","Pridaj špagety a trochu vody z cestovín, odstav z ohňa.","Postupne primiešaj nastrúhaný syr a vodu, kým nevznikne krémová omáčka. Hneď podávaj."]],
-    fresh:["Citrónové cestoviny a caprese","20 min","2 porcie",["200 g cestovín","1 citrón","2 strúčiky cesnaku","olivový olej","2 paradajky","1 mozzarella","bazalka, soľ"],["Uvar cestoviny v osolenej vode.","Na oleji krátko opraž nasekaný cesnak, pridaj kôru a šťavu z polovice citróna.","Scedené cestoviny premiešaj s cesnakovým olejom, osoľ.","Paradajky a mozzarellu nakrájaj na plátky, striedaj ich na tanieri, pokvapkaj olejom a pridaj bazalku."]],
-    sweet:["Tiramisu v pohári","15 min + 1 h v chlade","2–3 poháre",["150 g piškót","250 g mascarpone","2 PL cukru","1 šálka silnej kávy (vychladnutej)","kakao na posypanie"],["Mascarpone vymiešaj s cukrom dohladka.","Piškóty krátko namáčaj v káve.","Do pohárov vrstvi piškóty a krém, končí sa krémom.","Daj aspoň na hodinu do chladničky a pred podávaním posyp kakaom."]],
-    warm:["Cestoviny bolognese","30 min","3 porcie",["300 g mletého mäsa","1 cibuľa","2 strúčiky cesnaku","400 g paradajok z plechovky","250 g cestovín","strúhaný syr","soľ, korenie, oregano"],["Na oleji orestuj nadrobno nakrájanú cibuľu a cesnak.","Pridaj mäso a opekaj, kým nezhnedne.","Prilej paradajky, ochuť soľou, korením, oreganom a nechaj 15 minút podusiť.","Medzitým uvar cestoviny a podávaj s omáčkou a syrom."]]
-  },
-  japan:{
-    salty:["Kuracie katsu s ryžou","30 min","2 porcie",["2 kuracie prsia","3 PL hladkej múky","1 vajce","strúhanka (ideálne panko)","olej na vyprážanie","150 g ryže","soľ"],["Uvar ryžu podľa návodu na obale.","Kuracie prsia rozrež na tenšie plátky, naklepkaj a osoľ.","Obaľ v múke, rozšľahanom vajci a strúhanke.","Vyprážaj na oleji z oboch strán do zlata, asi 3–4 minúty z každej. Nakrájaj na prúžky a podávaj s ryžou."]],
-    cheesy:["Syrový ramen z instantných rezancov","10 min","1 porcia",["1 balíček instantných ramen rezancov","1 plátok syra (cheddar alebo tavený)","1 vajce","jarná cibuľka"],["Uvar rezance podľa návodu, ale s trochou menej vody.","Do hrnca vmiešaj korenie z balíčka.","Rozbi do toho vajce a nechaj 1–2 minúty dôjsť.","Navrch polož plátok syra, nechaj ho roztopiť a posyp jarnou cibuľkou."]],
-    fresh:["Sushi bowl","25 min","2 porcie",["200 g ryže (sushi alebo obyčajnej)","2 PL ryžového octu","1 PL cukru","150 g lososa alebo krabích tyčiniek","1 uhorka","1 avokádo","sójová omáčka, sezam"],["Uvar ryžu a ešte teplú premiešaj s octom a cukrom.","Uhorku a avokádo nakrájaj na kocky alebo plátky.","Lososa nakrájaj na kocky (alebo krátko opeč na panvici).","Do misky daj ryžu, navrch rozlož všetko ostatné, polej sójovou omáčkou a posyp sezamom."]],
-    sweet:["Jednoduché mochi z mikrovlnky","20 min","asi 8 kúskov",["100 g lepkavej ryžovej múky (mochiko)","2 PL cukru","150 ml vody","kukuričný škrob na posypanie","náplň: nutella, džem alebo jahody"],["V miske z mikrovlnky zmiešaj múku, cukor a vodu dohladka.","Prikry a ohrievaj 1 minútu, premiešaj, potom ešte 2× po 30 sekúnd, kým nie je cesto lesklé a ťahavé.","Vysyp na dosku posypanú škrobom a rozdeľ na 8 kúskov.","Každý kúsok roztlač, daj doprostred lyžičku náplne a uzavri do guľky."]],
-    warm:["Rýchly domáci ramen","20 min","2 porcie",["1 l vody + 1 kocka kuracieho vývaru","2 PL sójovej omáčky","2 porcie rezancov","1 kuracie prso alebo zvyšok mäsa","2 vajcia","jarná cibuľka"],["Vajcia uvar 7 minút, schlaď a ošúp.","Vo vode rozpusti kocku vývaru a pridaj sójovú omáčku.","Pridaj nakrájané kuracie mäso a varí 8 minút, potom pridaj rezance.","Rozdeľ do misiek, pridaj prekrojené vajce a jarnú cibuľku."]]
-  },
-  usa:{
-    salty:["Smash burger s hranolkami","30 min","2 porcie",["300 g mletého hovädzieho","2 burgerové žemle","2 plátky cheddaru","1 cibuľa","kečup, horčica","mrazené hranolky","soľ, korenie"],["Hranolky upeč v rúre podľa návodu.","Mäso rozdeľ na 2 guľky, polož na rozpálenú panvicu a pevne ich stlač na tenké placky. Osoľ a okoreň.","Po 2 minútach otoč, polož syr a nechaj ešte minútu.","Žemle opeč, natri kečupom a horčicou, pridaj mäso a cibuľu."]],
-    cheesy:["Mac & cheese v jednom hrnci","20 min","2 porcie",["250 g kolienok","300 ml mlieka","1 PL masla","150 g strúhaného syra (cheddar alebo eidam)","soľ, korenie"],["Kolienka uvar v osolenej vode a sceď.","V tom istom hrnci roztop maslo a prilej mlieko.","Keď je mlieko teplé, vmiešaj syr, kým sa nerozpustí.","Vráť kolienka, premiešaj, okoreň a podávaj."]],
-    fresh:["Kurací wrap so šalátom","20 min","2 porcie",["2 tortily","1 kuracie prso","hrsť šalátu","1 paradajka","½ uhorky","3 PL bieleho jogurtu","cesnak, soľ, korenie"],["Kuracie prso nakrájaj na prúžky, okoreň a opeč na panvici dozlata.","Jogurt zmiešaj s prelisovaným cesnakom a soľou.","Tortily natri jogurtom, pridaj šalát, zeleninu a mäso.","Zaroluj, prekroj na polovicu a hotovo."]],
-    sweet:["Americké palacinky","20 min","2 porcie (asi 8 ks)",["1 hrnček hladkej múky","1 vajce","1 hrnček mlieka","1 PL cukru","1 ČL prášku do pečiva","štipka soli","javorový sirup alebo med"],["Zmiešaj múku, cukor, prášok do pečiva a soľ.","Pridaj vajce a mlieko a vymiešaj husté cesto.","Na suchej alebo jemne vymastenej panvici peč malé palacinky, otoč, keď sa na povrchu robia bublinky.","Ukladaj na seba a polej sirupom."]],
-    warm:["BBQ kuracie krídelká z rúry","50 min","2 porcie",["1 kg kuracích krídeliek","4 PL BBQ omáčky","1 ČL mletej papriky","1 ČL cesnakového prášku","soľ, olej"],["Rozohrej rúru na 200 °C.","Krídelká premiešaj s olejom, soľou, paprikou a cesnakom.","Peč na plechu 35 minút, v polovici otoč.","Potri BBQ omáčkou a peč ešte 10 minút."]]
-  },
-  mexico:{
-    salty:["Nachos z rúry","15 min","2 porcie",["1 balík nachos chipsov","150 g strúhaného syra","½ plechovky červenej fazule","salsa","kyslá smotana"],["Rozohrej rúru na 200 °C.","Chipsy rozlož na plech, pridaj scedenú fazuľu a syr.","Peč 5–7 minút, kým sa syr neroztopí.","Podávaj so salsou a kyslou smotanou na namáčanie."]],
-    cheesy:["Kuracia quesadilla","15 min","2 porcie",["4 tortily","150 g strúhaného syra","1 kuracie prso alebo šunka","½ plechovky kukurice","1 paprika"],["Kuracie mäso nakrájaj a opeč na panvici, alebo použi šunku.","Na tortilu nasyp syr, mäso, kukuricu a papriku, prikry druhou tortilou.","Opeč na suchej panvici z oboch strán, kým sa syr neroztopí.","Nakrájaj na trojuholníky."]],
-    fresh:["Rybacie tacos","25 min","2 porcie",["4 malé tortily","300 g bieleho rybieho filé (treska)","1 limetka","¼ hlávky kapusty","1 avokádo","3 PL jogurtu","soľ, paprika"],["Rybu osoľ, posyp paprikou a opeč na panvici 3 minúty z každej strany.","Kapustu nakrájaj na tenké prúžky a pokvapkaj limetkou.","Jogurt zmiešaj s trochou limetkovej šťavy a soli.","Tortily zohrej, naplň kapustou, rybou, avokádom a polej jogurtom."]],
-    sweet:["Churros z lístkového cesta","20 min","2 porcie",["1 balík lístkového cesta","2 PL roztopeného masla","3 PL cukru","1 ČL škorice","čokoláda na namáčanie"],["Rozohrej rúru na 200 °C.","Cesto nakrájaj na prúžky, skrúť ich a polož na plech.","Peč 12–15 minút dozlata.","Ešte teplé potri maslom, obaľ v cukre so škoricou a podávaj s roztopenou čokoládou."]],
-    warm:["Domáce burrito","30 min","2 porcie",["2 veľké tortily","250 g mletého mäsa alebo kuracieho","100 g ryže","½ plechovky fazule","strúhaný syr","1 ČL rasce alebo kmínu, paprika, soľ"],["Uvar ryžu.","Mäso opeč na panvici s korením, pridaj scedenú fazuľu.","Na tortilu daj ryžu, mäso a syr.","Pevne zaroluj a krátko opeč na suchej panvici, aby sa spojila."]]
-  }
-};
 
-// recepty pre záložné jedlá: názov -> [čas, porcie, [suroviny], [postup]]
-const BRECIPES = {
-  "Arancini":["35 min","2 porcie",["250 g uvarenej ryže (aj zo včera)","50 g strúhaného parmezánu","1 mozzarella","1 vajce","strúhanka, olej"],["Ryžu premiešaj s parmezánom a polovicou rozšľahaného vajca.","Vytvaruj guľky a do stredu každej vtlač kúsok mozzarelly.","Obaľ vo zvyšku vajca a strúhanke.","Vyprážaj na oleji dozlata, asi 4 minúty."]],
-  "Cesnaková focaccia":["30 min","2 porcie",["1 balík pizza cesta","4 PL olivového oleja","3 strúčiky cesnaku","rozmarín, hrubá soľ"],["Rozohrej rúru na 220 °C.","Cesto rozlož na plech a prstami do neho porob jamky.","Pomiešaj olej s prelisovaným cesnakom a natri ním cesto.","Posyp rozmarínom a soľou a peč 15–18 minút dozlata."]],
-  "Pizza štyri syry":["20 min","2 porcie",["1 balík pizza cesta","1 mozzarella","50 g gorgonzoly","50 g eidamu","30 g parmezánu","olivový olej"],["Rozohrej rúru na 230 °C.","Cesto rozlož na plech a potri olejom.","Rozlož na ňu všetky syry nakrájané alebo nastrúhané.","Peč 10–12 minút, kým syry nebublajú."]],
-  "Zapekané lasagne":["60 min","4 porcie",["9 lasagňových plátov","500 g mletého mäsa","400 g paradajok z plechovky","1 cibuľa","200 ml smotany na varenie","150 g strúhaného syra"],["Na cibuli orestuj mäso, pridaj paradajky, osoľ a 10 minút dus.","Do pekáča vrstvi omáčku, pláty a trochu smotany, opakuj 3×.","Navrch daj smotanu a syr.","Peč na 190 °C asi 35 minút."]],
-  "Bruschetty":["15 min","2 porcie",["½ bagety","3 paradajky","1 strúčik cesnaku","bazalka","olivový olej, soľ"],["Bagetu nakrájaj na plátky a opeč na panvici alebo v rúre.","Teplé plátky potri prekrojeným cesnakom.","Paradajky nakrájaj na kocky, zmiešaj s bazalkou, olejom a soľou.","Rozlož na chlieb a hneď podávaj."]],
-  "Cestoviny s pestom":["15 min","2 porcie",["200 g cestovín","4 PL bazalkového pesta (z pohára)","hrsť cherry paradajok","parmezán"],["Uvar cestoviny v osolenej vode.","Odlož si 2 lyžice vody z cestovín a sceď.","Premiešaj cestoviny s pestom a vodou z cestovín.","Pridaj rozpolené paradajky a posyp parmezánom."]],
-  "Banánová zmrzlina":["5 min + 3 h mrazenia","2 porcie",["3 zrelé banány","2 PL arašidového masla alebo kakaa (nepovinné)"],["Banány ošúp, nakrájaj na kolieska a daj zamraziť aspoň na 3 hodiny.","Zmrazené kolieska rozmixuj v mixéri, kým nie sú krémové.","Podľa chuti primiešaj arašidové maslo alebo kakao.","Jedz hneď ako mäkkú zmrzlinu."]],
-  "Panna cotta":["15 min + 4 h v chlade","4 poháre",["400 ml smotany na šľahanie","3 PL cukru","1 vanilkový cukor","2 plátky želatíny","jahodový džem"],["Želatínu namoč do studenej vody.","Smotanu zohrej s cukrom a vanilkovým cukrom, nevar.","Odstav, vmiešaj vyžmýkanú želatínu a rozlej do pohárov.","Nechaj stuhnúť v chladničke a podávaj s džemom."]],
-  "Špagety s mäsovými guľkami":["40 min","3 porcie",["400 g mletého mäsa","1 vajce","2 PL strúhanky","400 g paradajok z plechovky","250 g špagiet","soľ, korenie, oregano"],["Mäso zmiešaj s vajcom, strúhankou, soľou a korením a vytvaruj guľky.","Opeč ich na panvici zo všetkých strán.","Pridaj paradajky a oregano a dus 15 minút.","Podávaj so špagetami."]],
-  "Hubové rizoto":["35 min","2 porcie",["150 g ryže (ideálne arborio)","250 g šampiňónov","1 cibuľa","700 ml vývaru","1 PL masla","parmezán"],["Na masle orestuj cibuľu a nakrájané huby.","Pridaj ryžu a minútu opekaj.","Postupne prilievaj horúci vývar a miešaj, kým ho ryža nevpije, asi 20 minút.","Na záver vmiešaj parmezán."]],
-  "Kuracie karaage":["30 min","2 porcie",["2 kuracie stehná bez kosti","2 PL sójovej omáčky","1 ČL strúhaného zázvoru","1 strúčik cesnaku","4 PL kukuričného škrobu","olej"],["Mäso nakrájaj na kúsky a nalož do sójovej omáčky so zázvorom a cesnakom na 15 minút.","Obaľ v škrobe.","Vyprážaj v oleji dozlata, asi 5 minút.","Podávaj s ryžou alebo majonézou."]],
-  "Tempura udon":["25 min","2 porcie",["2 porcie udon rezancov","1 l vývaru + 3 PL sójovej omáčky","1 mrkva, 1 cuketa","4 PL múky + 4 PL ľadovej vody","olej"],["Zeleninu nakrájaj na tenké prúžky.","Múku krátko zmiešaj s ľadovou vodou, obaľ zeleninu a vyprážaj do chrumkava.","Vývar s pridanou sójovou omáčkou zohrej a uvar v ňom rezance.","Rozlej do misiek a navrch polož tempuru."]],
-  "Okonomiyaki":["25 min","2 porcie",["¼ hlávky kapusty","2 vajcia","6 PL múky","50 ml vody","2 plátky slaniny","majonéza, kečup alebo BBQ omáčka"],["Kapustu nakrájaj nadrobno.","Zmiešaj s vajcami, múkou a vodou.","Na panvici urob placku, navrch polož slaninu a peč 5 minút z každej strany.","Pokvapkaj majonézou a omáčkou."]],
-  "Syrové katsu":["30 min","2 porcie",["2 kuracie prsia","2 plátky syra","múka, 1 vajce, strúhanka","olej"],["Prsia naklepkaj na tenko a osoľ.","Na polovicu prsia polož syr a prelož ako vrecko.","Obaľ v múke, vajci a strúhanke.","Vyprážaj na oleji 4–5 minút z každej strany."]],
-  "Čerstvá poke bowl":["25 min","2 porcie",["200 g ryže","150 g lososa alebo tofu","1 avokádo","1 mrkva","edamame alebo kukurica","sójová omáčka, sezam"],["Uvar ryžu.","Lososa (alebo tofu) nakrájaj na kocky a krátko opeč alebo nalož do sójovej omáčky.","Zeleninu nakrájaj.","Do misiek daj ryžu, poukladaj prísady a posyp sezamom."]],
-  "Gyoza s rezancami":["20 min","2 porcie",["1 balík mrazených gyoza (z ázijského obchodu)","2 porcie rezancov","2 PL sójovej omáčky","1 PL oleja","jarná cibuľka"],["Gyozy polož na rozpálený olej a opekaj, kým nie sú zospodu zlaté.","Prilej 50 ml vody, prikry a dus 5 minút.","Rezance uvar a premiešaj so sójovou omáčkou.","Podávaj spolu, posyp jarnou cibuľkou."]],
-  "Japonské nadýchané palacinky":["20 min","2 porcie",["2 vajcia","4 PL mlieka","6 PL hladkej múky","2 PL cukru","½ ČL prášku do pečiva","maslo na panvicu"],["Oddeľ žĺtky od bielkov.","Žĺtky vymiešaj s mliekom, múkou a práškom do pečiva.","Bielky vyšľahaj s cukrom na tuhý sneh a opatrne vmiešaj do cesta.","Na málo masla peč vysoké palacinky pod pokrievkou asi 3 minúty z každej strany."]],
-  "Matcha latte":["5 min","1 šálka",["1 ČL matcha prášku","50 ml horúcej vody (nie vriacej)","200 ml mlieka","1 ČL medu alebo cukru"],["Matchu rozmiešaj v horúcej vode metličkou dohladka.","Mlieko zohrej a speň.","Prilej mlieko k matche.","Osladi podľa chuti."]],
-  "Kuracie kari s ryžou":["30 min","2 porcie",["2 kuracie prsia","1 cibuľa","2 PL kari korenia","400 ml kokosového mlieka","150 g ryže"],["Uvar ryžu.","Na oleji orestuj cibuľu, pridaj kuracie kúsky a opeč.","Pridaj kari a prilej kokosové mlieko.","Duś 15 minút a podávaj s ryžou."]],
-  "Hovädzí udon":["25 min","2 porcie",["200 g tenko nakrájaného hovädzieho","2 porcie udon rezancov","1 l vývaru","3 PL sójovej omáčky","1 PL cukru","jarná cibuľka"],["Mäso krátko opeč so sójovou omáčkou a cukrom.","Vývar zohrej a uvar v ňom rezance.","Rozlej do misiek.","Navrch daj mäso a jarnú cibuľku."]],
-  "Vyprážané kuracie stripsy":["30 min","2 porcie",["2 kuracie prsia","múka, 1 vajce","strúhanka alebo drvené cornflakes","olej","dip podľa chuti"],["Prsia nakrájaj na prúžky a osoľ.","Obaľ v múke, vajci a strúhanke.","Vyprážaj na oleji dozlata.","Podávaj s dipom alebo hranolkami."]],
-  "Cibuľové krúžky":["25 min","2 porcie",["2 veľké cibule","100 g múky","150 ml piva alebo minerálky","soľ","olej"],["Cibuľu nakrájaj na hrubé kolieska a rozober na krúžky.","Múku zmiešaj s pivom a soľou na husté cesto.","Krúžky namáčaj v ceste.","Vyprážaj do zlata a osoľ."]],
-  "Grilovaný syrový sendvič s paradajkovou polievkou":["20 min","2 porcie",["4 plátky toastového chleba","4 plátky syra","maslo","500 ml paradajkového pretlaku alebo pasaty","200 ml vývaru, soľ, cukor"],["Pasatu s vývarom povar 10 minút, ochuť soľou a štipkou cukru.","Chlieb zvonka potri maslom, dovnútra daj syr.","Opeč na panvici z oboch strán, kým sa syr neroztopí.","Podávaj sendvič s polievkou na namáčanie."]],
-  "Philly cheesesteak":["20 min","2 porcie",["250 g tenko nakrájaného hovädzieho","1 cibuľa","1 paprika","4 plátky syra","2 bagetky"],["Na oleji orestuj cibuľu a papriku.","Pridaj mäso a rýchlo opeč, osoľ a okoreň.","Navrch polož syr a nechaj roztopiť.","Naplň do prekrojených bagetiek."]],
-  "Smoothie bowl":["10 min","1 porcia",["1 mrazený banán","hrsť mrazeného ovocia","50 ml mlieka alebo jogurtu","granola, čerstvé ovocie"],["Banán, mrazené ovocie a mlieko rozmixuj na hustú hmotu.","Prelož do misky.","Navrch nasyp granolu.","Pridaj čerstvé ovocie."]],
-  "Sendvič s morkou a avokádom":["10 min","1 porcia",["2 plátky chleba","3 plátky morčacej šunky","½ avokáda","šalát, paradajka","majonéza alebo horčica"],["Chlieb opeč.","Avokádo roztlač a natri na chlieb.","Pridaj šunku, šalát a paradajku.","Prikry druhým plátkom a prekroj."]],
-  "Brownie v hrnčeku":["5 min","1 hrnček",["4 PL múky","3 PL cukru","2 PL kakaa","3 PL mlieka","2 PL oleja","štipka soli"],["V hrnčeku zmiešaj suché suroviny.","Pridaj mlieko a olej a vymiešaj dohladka.","Daj do mikrovlnky na 60–80 sekúnd.","Nechaj minútu vychladnúť a jedz lyžičkou."]],
-  "Tvarohové donuty":["30 min","asi 12 ks",["250 g tvarohu","2 vajcia","3 PL cukru","200 g polohrubej múky","1 prášok do pečiva","olej, práškový cukor"],["Zmiešaj tvaroh, vajcia a cukor.","Pridaj múku s práškom do pečiva a vymiešaj husté cesto.","Lyžicou hádž malé guľky do horúceho oleja a vyprážaj dozlata.","Obaľ v práškovom cukre."]],
-  "Kurací pot pie":["45 min","2–3 porcie",["2 kuracie prsia","1 balík mrazenej zeleniny","200 ml smotany na varenie","1 PL múky","1 balík lístkového cesta"],["Kuracie kúsky opeč, pridaj zeleninu.","Posyp múkou, prilej smotanu a povar, kým nezhustne. Osoľ.","Prelož do zapekacej misy a prikry lístkovým cestom.","Peč na 200 °C 20–25 minút dozlata."]],
-  "Chili cheese hranolky":["30 min","2 porcie",["mrazené hranolky","200 g mletého mäsa","½ plechovky fazule","2 PL paradajkového pretlaku","chilli, soľ","strúhaný syr"],["Hranolky upeč v rúre.","Mäso opeč s pretlakom, fazuľou a korením.","Hranolky prelož na tanier a polej mäsovou zmesou.","Posyp syrom a daj na 3 minúty do rúry."]],
-  "Guacamole s chipsami":["10 min","2 porcie",["2 zrelé avokáda","1 limetka","1 paradajka","½ červenej cibule","soľ","nachos chipsy"],["Avokádo roztlač vidličkou.","Pridaj šťavu z limetky a soľ.","Primiešaj nadrobno nakrájanú paradajku a cibuľu.","Podávaj s chipsami."]],
-  "Taquitos":["30 min","2 porcie",["6 malých tortíl","1 kuracie prso (uvarené alebo opečené)","100 g strúhaného syra","2 PL salsy","olej"],["Mäso natrhaj a zmiešaj so syrom a salsou.","Na každú tortilu daj pás plnky a pevne zaroluj.","Ulož na plech spojom dole a potri olejom.","Peč na 220 °C asi 12 minút do chrumkava."]],
-  "Enchiladas":["40 min","3 porcie",["6 tortíl","300 g mletého mäsa alebo kuracieho","½ plechovky fazule","400 g paradajok z plechovky","150 g strúhaného syra","kmín, paprika"],["Mäso opeč s korením a fazuľou.","Naplň tortily a zaroluj, ulož do pekáča.","Polej paradajkami, posyp syrom.","Peč na 200 °C 20 minút."]],
-  "Syrové burrito":["15 min","1 porcia",["1 veľká tortila","100 g strúhaného syra","3 PL uvarenej ryže","2 PL fazule","salsa"],["Na tortilu daj ryžu, fazuľu, salsu a veľa syra.","Pevne zaroluj.","Opeč na suchej panvici zo všetkých strán.","Prekroj a nechaj syr ťahať."]],
-  "Burrito bowl":["25 min","2 porcie",["150 g ryže","1 kuracie prso","½ plechovky fazule","½ plechovky kukurice","1 avokádo","salsa, kyslá smotana"],["Uvar ryžu.","Kuracie mäso okoreň a opeč, nakrájaj.","Do misiek daj ryžu, fazuľu, kukuricu, mäso a avokádo.","Pridaj salsu a lyžicu kyslej smotany."]],
-  "Mexický fazuľový šalát":["10 min","2 porcie",["1 plechovka červenej fazule","1 plechovka kukurice","1 paprika","½ červenej cibule","1 limetka","olivový olej, soľ"],["Fazuľu a kukuricu sceď a prepláchni.","Papriku a cibuľu nakrájaj nadrobno.","Všetko zmiešaj.","Ochuť limetkou, olejom a soľou."]],
-  "Tres leches v pohári":["15 min + 1 h v chlade","3 poháre",["150 g piškót","200 ml mlieka","4 PL kondenzovaného mlieka","200 ml šľahačky","škorica"],["Zmiešaj mlieko s kondenzovaným mliekom.","Piškóty nalám do pohárov a polej mliečnou zmesou.","Navrch daj šľahačku.","Posyp škoricou a nechaj hodinu v chlade."]],
-  "Mexická horúca čokoláda":["10 min","2 šálky",["400 ml mlieka","80 g horkej čokolády","1 PL cukru","½ ČL škorice","štipka chilli (nepovinné)"],["Mlieko zohrej v hrnci.","Pridaj nalámanú čokoládu a miešaj, kým sa nerozpustí.","Pridaj cukor, škoricu a štipku chilli.","Rozlej do šálok."]],
-  "Kuracie fajitas":["25 min","2 porcie",["2 kuracie prsia","2 papriky","1 cibuľa","4 tortily","1 ČL papriky + ½ ČL kmínu","kyslá smotana"],["Mäso, papriky a cibuľu nakrájaj na prúžky.","Mäso opeč s korením, pridaj zeleninu a opekaj ďalších 5 minút.","Tortily zohrej.","Plň zmesou a pridaj kyslú smotanu."]],
-  "Tortillová polievka":["30 min","3 porcie",["1 cibuľa","400 g paradajok z plechovky","1 l kuracieho vývaru","½ plechovky fazule","½ plechovky kukurice","nachos chipsy, syr"],["Na oleji orestuj cibuľu.","Pridaj paradajky, vývar, fazuľu a kukuricu, varí 15 minút.","Ochuť soľou, paprikou a kmínom.","Podávaj s rozdrvenými chipsami a syrom navrch."]]
-};
+
+
 // hľadaný výraz pre rozvoz
 const KEYS = {
   italy:{salty:"pizza",cheesy:"cestoviny",fresh:"talianske",sweet:"tiramisu",warm:"lasagne"},
@@ -426,9 +360,9 @@ function finish(){
     $("rPersona").textContent = "Tvoj chuťový typ: " + current.persona;
     $("rName").textContent = `${current.name} ${current.emoji}`;
     $("rKey").textContent = current.key;
-    const [rt, rtime, rserv, ring, rsteps] = current.recipe;
+    const [rt, rtime, rserv, rdiff, ring, rsteps, rtip] = current.recipe;
     $("rcTitle").textContent = rt;
-    fillRecipe($("rcMain"), rtime, rserv, ring, rsteps, HUNGER[hunger].trim());
+    fillRecipe($("rcMain"), rtime, rserv, rdiff, ring, rsteps, rtip, HUNGER[hunger].trim());
     $("rBackups").innerHTML = ""; $("bkRecipe").innerHTML = "";
     current.backups.forEach(name=>{
       const b=document.createElement("button"); b.type="button"; b.textContent=name;
@@ -439,14 +373,15 @@ function finish(){
     show("result");
   },2200);
 }
-function fillRecipe(el, time, serv, ing, steps, tip){
+function fillRecipe(el, time, serv, diff, ing, steps, tip, hunger){
   el.innerHTML = "";
-  const meta=document.createElement("p"); meta.className="rmeta"; meta.textContent=`⏱ ${time} · 🍽 ${serv}`; el.appendChild(meta);
-  if(tip){const t=document.createElement("p"); t.className="rtip"; t.textContent="💡 "+tip; meta.after(t);}
+  const meta=document.createElement("p"); meta.className="rmeta"; meta.textContent=`⏱ ${time} · 🍽 ${serv} · 👩‍🍳 ${diff}`; el.appendChild(meta);
+  if(hunger){const t=document.createElement("p"); t.className="rtip"; t.textContent=hunger; el.appendChild(t);}
   const h1=document.createElement("h5"); h1.textContent="Suroviny"; el.appendChild(h1);
   const ul=document.createElement("ul"); ing.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)}); el.appendChild(ul);
   const h2=document.createElement("h5"); h2.textContent="Postup"; el.appendChild(h2);
   const ol=document.createElement("ol"); steps.forEach(x=>{const li=document.createElement("li");li.textContent=x;ol.appendChild(li)}); el.appendChild(ol);
+  if(tip){const t=document.createElement("div"); t.className="rprotip"; t.innerHTML="<b>💡 Tip</b> "; t.appendChild(document.createTextNode(tip)); el.appendChild(t);}
 }
 function toggleBackup(btn,name){
   const box=$("bkRecipe"), was=btn.classList.contains("active");
@@ -458,12 +393,12 @@ function toggleBackup(btn,name){
   const card=document.createElement("div"); card.className="bkcard";
   const h=document.createElement("h3"); h.textContent=name; card.appendChild(h);
   const body=document.createElement("div"); body.className="rbody flat"; card.appendChild(body);
-  fillRecipe(body, r[0], r[1], r[2], r[3], "");
+  fillRecipe(body, r[0], r[1], r[2], r[3], r[4], r[5], "");
   box.appendChild(card);
 }
 function shareText(){
   const r=current.recipe;
-  return `💌 Moje jedlo: ${current.name} ${current.emoji}\n\n🍳 ${r[0]} (${r[1]})\nSuroviny: ${r[3].join(", ")}\n\n${r[4].map((x,i)=>`${i+1}. ${x}`).join("\n")}\n\nZáložné možnosti: ${current.backups.join(", ")}\n\nKto ide so mnou? 😋`;
+  return `💌 Moje jedlo: ${current.name} ${current.emoji}\n\n🍳 ${r[0]} (${r[1]})\nSuroviny: ${r[4].join(", ")}\n\n${r[5].map((x,i)=>`${i+1}. ${x}`).join("\n")}\n\nZáložné možnosti: ${current.backups.join(", ")}\n\nKto ide so mnou? 😋`;
 }
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),2000)}
 
